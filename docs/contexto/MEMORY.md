@@ -23,6 +23,8 @@ volta a ficar preso numa máquina.
 ### Como se trabalha
 - [Como trabalhar no FitMind](fitmind-como-trabalhar.md) — os dois caminhos de escrita,
   a disciplina do md5, como subir o app local, e onde ficam os documentos de contexto
+- [Custo de modelos](custo-de-modelos.md) — agentes em Sonnet/Haiku com `model` explícito,
+  Opus só quando a qualidade exige: o crédito acaba
 
 ### Arquitetura
 - [Arquitetura do ecossistema](fitmind-arquitetura-ecossistema.md) — quais pastas são o
@@ -31,6 +33,8 @@ volta a ficar preso numa máquina.
   as que estão desligadas, e por que nunca rodar `ag-kit init` sem `--path`
 - [AG Kit — o segundo PC](ag-kit-segundo-pc.md) — o que a máquina nova instalou, como o clone
   autenticou sem token, e onde as duas máquinas divergem
+- [Skill clonar-web-app](skill-clonar-web-app.md) — clonar web app por captura somente-leitura:
+  versionada em `skills/` com junção (passo do 2º PC), por que não a da comunidade, e o 1º uso real
 
 ### Vertical de acesso e catraca
 - [Vertical de acesso](fitmind-vertical-acesso.md) — **o arquivo mais denso.** Unidade é o

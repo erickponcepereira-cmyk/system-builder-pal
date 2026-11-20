@@ -1,0 +1,11 @@
+{
+  "name": "clonar-web-app-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Scripts da skill clonar-web-app: reconhecimento, login, captura, tokens, diff e source maps",
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.1",
+    "pngjs": "^7.0.0"
+  }
+}
