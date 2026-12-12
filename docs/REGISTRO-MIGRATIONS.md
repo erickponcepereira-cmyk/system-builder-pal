@@ -1,3 +1,36 @@
+## 20261212150000_conector_manda_pelo_lid.sql
+
+| | |
+|---|---|
+| **Autor** | Chat de acesso/academias |
+| **Data** | 12/12/2026 |
+| **Branch** | `main` (clone `C:\dev\fitmind-bugs`) |
+| **Toca em dinheiro?** | Nao |
+| **Aplicada em producao?** | **Sim — 12/12/2026**, md5 do `conector.mjs` conferido (`2dfdaff4…`) |
+
+Publica o conector de WhatsApp **1.05.03**: campanha sai pelo LID do contato.
+Desde 08/12 todo primeiro contato feito pelo PC da Estação falhava com
+`bad-request`. Provado contra um WhatsApp simulado; o envio real ainda precisa
+ser conferido no primeiro dia de aviso depois que o PC ligar.
+
+---
+
+## 20261212120000_marcela_passa_para_a_jessica.sql
+
+| | |
+|---|---|
+| **Autor** | Chat de acesso/academias |
+| **Data** | 12/12/2026 |
+| **Branch** | `main` (clone `C:\dev\fitmind-bugs`) |
+| **Toca em dinheiro?** | Nao (os R$ 290 ja pagos continuam no relatorio da Estacao) |
+| **Aplicada em producao?** | **Sim — 12/12/2026**, com travas nos numeros esperados |
+
+Marcela Nascimento Melhado (315) passa da Estação Funcional para a Jessica por
+`academia_transferir_credenciais`: 1 credencial, 3 mensalidades, 33
+frequências, 6 barradas, 3 avisos e 1 cartão de CRM arquivado.
+
+---
+
 ## 20261112170000_definer_fora_da_academia_so_pelo_servidor.sql
 
 | | |

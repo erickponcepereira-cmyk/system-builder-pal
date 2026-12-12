@@ -1187,3 +1187,50 @@ Foi assim que se provou que nenhuma cadeia do agente chega em
 continuam legíveis para qualquer logado. `generate_monthly_invoices` e
 `mark_overdue_invoices` continuam chamáveis por qualquer logado, mas são o
 mesmo tique diário e idempotente do cron.
+
+## 12/12/2026 — Marcela passa para a Jessica
+
+**Marcela Nascimento Melhado (315)** saiu da Estação e foi para a Jessica
+(migration `20261212120000`), com histórico. Foi a primeira transferência real
+depois do `recebido_por`: os R$ 290 que ela pagou à Estação ficaram no relatório
+da Estação sem nenhum acerto à mão. Ela estava bloqueada (venceu em 29/11) e
+continua; a renovação agora é lançada na Jessica, que ficou com 12 pessoas
+ativas. O cartão aberto dela no funil "Renovação" da Estação foi arquivado.
+
+## 12/12/2026 — os avisos pararam: três causas diferentes no mesmo mês
+
+O Erick viu "as automações não saem, nem pela Estação nem pela Jessica". As
+rotinas do banco estavam certas. Eram três coisas:
+
+1. **20 a 26/11, PC da recepção parado.** O PC antigo falou pela última vez em
+   20/11 e o novo foi pareado em 26/11. Campanha sem conector no ar é cancelada
+   na faxina do dia seguinte.
+2. **04/12 9h40 a 07/12 11h27 (Cuiabá), o banco inteiro fora do ar.** O histórico do
+   `pg_cron` tem um buraco exato nesse intervalo e o Postgres subiu em 07/12 às
+   11h26. O consumo na Lovable zera de 02 a 06/12: crédito esgotado. Não houve
+   pedido, pagamento nem mensalidade gravados. **Dia sem campanha nenhuma, em
+   nenhuma academia: olhe primeiro `cron.job_run_details`.**
+3. **Desde 08/12, `bad-request` em todo primeiro contato.** 28 de 28 falhas eram
+   pessoas que nunca tinham recebido nada do PC novo; os 2 envios que passaram
+   eram de quem já tinha.
+
+**Por que `bad-request`:** para o primeiro contato o WhatsApp precisa entregar a
+chave de criptografia da pessoa. O Baileys 6.7.24 pede pelo telefone; a versão 7
+pede pelo LID. Por volta de 05/12 o WhatsApp passou a recusar a versão antiga do
+WhatsApp Web (erro 405), e em 06/12 o repositório do Baileys voltou a servir a
+versão nova no arquivo que o conector lê ao abrir (`fetchLatestBaileysVersion`).
+Com a versão nova anunciada, o pedido por telefone é recusado. Voltar a versão
+não é saída: a antiga não conecta. O PC novo agravou, porque começou sem chave
+de ninguém.
+
+**Correção: conector 1.05.03 (publicada em 12/12, migration `20261212150000`).** Manda pelo LID, e só troca de endereço no
+`bad-request`, que acontece antes de a mensagem sair. Provado fora do ar com o
+`messages-send` real da 6.7.24 contra um WhatsApp simulado que recusa chave por
+telefone: a 1.05.02 falha, a 1.05.03 entrega uma mensagem só, inclusive nas
+trocas de endereço. **O envio de verdade só se prova no PC.** Para saber se
+funcionou: `bot_conexoes.versao` em `1.05.03` e nenhum `bad-request` novo em
+`bot_mensagens.erro`.
+
+**Continua valendo:** a saída definitiva é o Baileys 7, que exige alguém no PC. E o
+PC novo é desligado à noite e no fim de semana — aviso da Jessica que cai em
+sábado ou domingo (`avisos_dias` dela são os sete) não sai e é cancelado.
