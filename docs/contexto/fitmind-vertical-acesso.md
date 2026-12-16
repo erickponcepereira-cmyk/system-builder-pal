@@ -1289,7 +1289,17 @@ minutos e reconectar exige alguém no PC aceitando. A área de transferência si
 mas colar com o botão direito no PowerShell **inverteu a ordem das linhas**; com
 `Ctrl+V` (PSReadLine) entra certo. Mande o resultado de volta com `| Set-Clipboard`.
 
-**Pendente:** o pacote base do bucket continua com o código de 25/08 — toda
-instalação nova repete este problema até ele ser refeito. E a biblioteca 7 do
+**Pacote base refeito no mesmo dia.** O `conector/base.zip` antigo (08/09,
+52.751.280 bytes) tinha um `conector.mjs` **sem versão e sem `verificarAtualizacao`**
+— conferido abrindo o zip. O novo (52.759.718 bytes, SHA-256 `f8f9a0c5…`) é o mesmo
+pacote com só o `conector.mjs` trocado pela 1.05.04: lançador, Node v26.7.0 e
+Baileys 6.7.24 iguais; não havia sessão, `config.json` nem log dentro. Publicado pelo
+"Substituir" de `/admin/academias` em 15/12 20h45, e conferido baixando de volta: o
+SHA-256 bate. **A frase da página de admin — "um pacote antigo continua servindo,
+porque o programa se atualiza sozinho" — só vale se o código do pacote já tiver a
+atualização automática.** Ao mudar algo que o atualizador não leva (dependências,
+Node, lançador), refaça o pacote base também.
+
+**Pendente:** a biblioteca 7 do
 Baileys (testada aqui: sobe e o WhatsApp aceita a conexão; exige Node ≥ 20, que o PC
 tem) só entra com alguém copiando `node_modules` no PC.
