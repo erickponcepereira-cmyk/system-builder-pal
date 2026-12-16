@@ -1,3 +1,22 @@
+## 20261215190000_conector_porta_livre_e_vigia_da_jessica.sql
+
+| | |
+|---|---|
+| **Autor** | Chat de acesso/academias |
+| **Data** | 15/12/2026 |
+| **Branch** | `main` (clone `C:\dev\fitmind-bugs`) |
+| **Toca em dinheiro?** | Nao |
+| **Aplicada em producao?** | **Sim — 15/12/2026 19h44 (Cuiaba)**, md5 do `conector.mjs` conferido (`ffdc5e9d…`) |
+
+Publica o conector de WhatsApp **1.05.04**: painel na próxima porta livre (dois
+conectores no mesmo PC derrubavam um ao outro), vigia da Estação acha a Jessica em
+`C:\fitmind-conector2` e deixa lá o código novo, primeira busca por atualização 1
+minuto depois de abrir, falha ao gravar atualização não derruba o processo. Testado:
+dois conectores sem `PORT` na mesma máquina ficam em 3100 e 3101; a vigia acha a pasta
+e copia só quando o código dela é mais velho.
+
+---
+
 ## 20261212150000_conector_manda_pelo_lid.sql
 
 | | |

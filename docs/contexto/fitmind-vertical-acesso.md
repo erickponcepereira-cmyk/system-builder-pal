@@ -1223,7 +1223,7 @@ Com a versão nova anunciada, o pedido por telefone é recusado. Voltar a versã
 não é saída: a antiga não conecta. O PC novo agravou, porque começou sem chave
 de ninguém.
 
-**Correção: conector 1.05.03 (publicada em 12/12, migration `20261212150000`).** Manda pelo LID, e só troca de endereço no
+**Correção: conector 1.05.03 (publicada em 12/12, migration `20261212150000`; só chegou ao PC em 15/12, ver abaixo).** Manda pelo LID, e só troca de endereço no
 `bad-request`, que acontece antes de a mensagem sair. Provado fora do ar com o
 `messages-send` real da 6.7.24 contra um WhatsApp simulado que recusa chave por
 telefone: a 1.05.02 falha, a 1.05.03 entrega uma mensagem só, inclusive nas
@@ -1234,3 +1234,62 @@ funcionou: `bot_conexoes.versao` em `1.05.03` e nenhum `bad-request` novo em
 **Continua valendo:** a saída definitiva é o Baileys 7, que exige alguém no PC. E o
 PC novo é desligado à noite e no fim de semana — aviso da Jessica que cai em
 sábado ou domingo (`avisos_dias` dela são os sete) não sai e é cancelado.
+
+## 15/12/2026 — o PC novo nunca teve atualização automática
+
+**Sintoma:** depois de publicada a 1.05.03 (12/12), os avisos continuaram falhando
+com `bad-request`. Os dois conectores seguiam reportando `1.05.02`.
+
+**A causa:** o PC trocado em 26/11 foi instalado **só com o pacote base**
+(`fitmind-conector.zip`, o `conector/base.zip` do bucket `instalacao`), e o pacote
+base traz um `conector.mjs` de **25/08/2026** (13.736 bytes) — de antes de existir
+a atualização automática. Ninguém baixou o código por cima, como manda a aba
+Instalação. O `versao` = `1.05.02` em `bot_conexoes` era do **PC antigo**: o campo
+só muda quando a consulta de atualização acontece, e o código de 25/08 nunca a fazia.
+**`versao` parado não prova que o conector está nessa versão.**
+
+**Como se provou, de longe:** gatilho temporário `AFTER UPDATE OF versao` em
+`bot_conexoes` (gravando em `backup.diag_conector_20261215`, removido no mesmo dia). Dispara a cada consulta
+de atualização, mesmo quando o valor não muda. Em 12 minutos, com os dois conectores
+dando batimento a cada minuto, nenhuma consulta. A rota e a consulta da fila estavam
+bem (fila em 0,15 ms).
+
+**O PC da recepção (visto pelo AnyDesk em 15/12):**
+
+| Pasta | Conexão | O quê |
+|---|---|---|
+| `C:\fitmind-conector` | Estação `66fbac50…` | `FitMindConector.exe` + `node.exe` v26.7.0 + Baileys 6.7.24; log em `conector.log` |
+| `C:\fitmind-conector2` | Jessica `1958452f…` | idem |
+| `C:\fitmind-agente` | catraca | `FitMindCatraca.exe` + `agente.mjs` |
+
+O `FitMindConector.exe` reabre o Node quando ele cai (watchdog). Não há `.bat`, `.vbs`
+nem `log.txt`.
+
+**O conserto:** baixar o código publicado pela própria rota de atualização, com o
+`config.json` de cada pasta (o segredo não sai do PC), em PowerShell no próprio PC;
+depois encerrar o `node.exe` de cada pasta para o lançador reabrir com o código novo.
+A 1.05.03 entrou às 19h38.
+
+**O efeito colateral, corrigido na 1.05.04:** reiniciados juntos, os dois brigaram
+pela porta 3100 do painel. A Estação ganhou; o da Jessica caía ao abrir (erro de
+porta sem tratamento derruba o processo) e o lançador o reabria para cair de novo.
+A 1.05.04 (migration `20261215190000`) põe o painel na próxima porta livre, faz a
+vigia da Estação achar a Jessica em `C:\fitmind-conector2` e deixar lá o código novo
+quando o dela é mais velho, e busca atualização 1 minuto depois de abrir.
+
+**Como terminou, sem ninguém no PC:** 19h48min35s a Estação (1.05.03) baixou a
+1.05.04 e reiniciou; 19h49min43s a vigia dela relatou "levei a 1.05.04 para
+C:\fitmind-conector2 (tinha 1.05.03); aberto sem painel"; 19h49min45s a Jessica
+reconectou — o lançador dela, que reabria o Node a cada queda, pegou o arquivo novo.
+19h50min43s a Jessica já pediu atualização como 1.05.04. A vigia é o caminho para
+consertar um conector que não consegue mais se atualizar sozinho.
+
+**Armadilhas do AnyDesk desta conta:** licença gratuita — a sessão cai em uns 5
+minutos e reconectar exige alguém no PC aceitando. A área de transferência sincroniza,
+mas colar com o botão direito no PowerShell **inverteu a ordem das linhas**; com
+`Ctrl+V` (PSReadLine) entra certo. Mande o resultado de volta com `| Set-Clipboard`.
+
+**Pendente:** o pacote base do bucket continua com o código de 25/08 — toda
+instalação nova repete este problema até ele ser refeito. E a biblioteca 7 do
+Baileys (testada aqui: sobe e o WhatsApp aceita a conexão; exige Node ≥ 20, que o PC
+tem) só entra com alguém copiando `node_modules` no PC.
